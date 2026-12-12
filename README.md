@@ -105,6 +105,17 @@ See the current [`gh skill` manual](https://cli.github.com/manual/gh_skill) befo
 - **External writes:** None. It is an advisory workflow and does not make the decision or act on it.
 - **Support:** Installable; repository checks validate its package, but there is no automated behavioral certification across agents.
 
+#### [elon-mode](./skills/elon-mode/SKILL.md)
+
+**Promise:** Switch the agent into first-principles, 10x-not-10% founder advice that commits to a call, names the trade-offs, the biggest risk, and what most people miss, and ends with a test you can run this week.
+
+- **Try:** `Elon mode. I'm torn between a $180k enterprise pilot that needs six custom features and staying focused on self-serve. Which would you pick?`
+- **Expected output:** The verdict first, then the matching playbook: a ranked pre-mortem with early warning signs, a competitor's structural gap with a 30-day plan, a scored A-versus-B call, three pricing tiers and one price test, three ranked revenue streams, a first-hire interview kit with a paid test task, or a 90-day plan with weekly milestones. Every answer that makes a call also names the trade-offs, the biggest risk, and what most people miss, and ends with one test that has a pass threshold, a deadline, and a decision rule, plus the assumptions it made. Context without a question gets a compressed sweep across the playbooks that apply. Outside facts are cited or labeled unchecked.
+- **Needs:** The situation or decision, with whatever numbers you have. No tools, accounts, or companion skills are required. With web search or browsing it checks the competitor, price, and market facts a verdict depends on, which can make an answer take several minutes. It points to `two-way-door` for decisions that are hard to reverse.
+- **External writes:** None. It advises; it does not contact anyone, change prices, or publish anything.
+- **Support:** Installable; repository checks validate its package. In December 2026 it was tested in Claude Code with Opus 5.5 on scenario prompts covering every playbook, the full sweep, a freeform question, and a bare invocation, graded against written assertions and compared with the original prompt set. A `claude plugin eval` run in clean sessions also showed it triggering on all four of its cases, including one that never names the mode. Other agents and models are untested, and there is no automated behavioral certification.
+- **Credit:** Adapts [Sanskaar Singh's "Elon Musk Thinking Mode" prompt set](https://www.instagram.com/p/DgkRyW1jmC1/). Not affiliated with or endorsed by Elon Musk.
+
 #### [feeling-first-design](./skills/feeling-first-design/SKILL.md)
 
 **Promise:** Turn evidence about a consumer-product moment into an ethical, testable intervention for one useful emotional state shift.
