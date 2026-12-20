@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Median-of-3 Lighthouse check, mobile and desktop, for one or more URLs.
-# Usage: ./lh.sh <url> [<url>...]
+# Usage: bash lh.sh <url> [<url>...]
 # Needs Node (the version Lighthouse requires), jq, and Chrome or CHROME_PATH.
 # LH_CHROME_FLAGS adds Chrome flags, e.g. --ignore-certificate-errors for https-proxy.mjs (never for a deployed URL).
 # Reports go to .lh/<page>/<form factor>-<run>.json. Never run two copies at once.
 set -euo pipefail
+export LC_ALL=C # in some locales sort -n reads 0.98 as 98
 [ "$#" -gt 0 ] || { echo "usage: $0 <url> [<url>...]" >&2; exit 64; }
 mkdir -p .lh
 
@@ -30,6 +31,9 @@ for url in "$@"; do
     median=$(for i in 1 2 3; do printf '%s %s\n' "$(jq '.categories.performance.score' "$dir/$ff-$i.json")" "$dir/$ff-$i.json"; done |
       sort -n | sed -n 2p | cut -d' ' -f2-)
     echo "== $url | $ff | $lh | median run: $median"
+    jq -r '(.requestedUrl // "") as $a | (.finalDisplayedUrl // $a) as $b
+      | (($a | capture("^(?<o>[^/]*//[^/]+)") | .o) // $a) as $from | (($b | capture("^(?<o>[^/]*//[^/]+)") | .o) // $b) as $to
+      | if $from != $to then "WARNING: \($from) redirected to \($to), so these runs measured \($to)" else empty end' "$median"
     jq -rs --arg cats "$cats" '
       ($cats | split(",")) as $ids
       | [$ids[] as $c | [.[].categories[$c].score] as $raw
@@ -46,7 +50,7 @@ for url in "$@"; do
       sort -rn | sed 's/^/  -/'
 
     if [ "$(jq '.categories.performance.score == 1' "$median")" = false ]; then
-      echo "fixes, biggest estimated saving first (ms; CLS unitless):"
+      echo "fixes, by estimated LCP+FCP+TBT saving in ms (layout-shift-only fixes come last; check CLS points above):"
       jq -r '[.audits[] | select(.score != null and .score < 1 and .metricSavings != null)]
         | sort_by(-((.metricSavings.LCP // 0) + (.metricSavings.FCP // 0) + (.metricSavings.TBT // 0)))
         | .[] | "  \(.id)  \(.metricSavings | with_entries(select(.value > 0)) | tostring)  \(.title)"' "$median"
