@@ -31,7 +31,7 @@ Score the options on speed, cost, risk, and upside; pick one; say what would cha
 
 ## Template
 
-**Verdict:** Pick [A or B], with one sentence on why.
+**Verdict:** Pick [the option], with one sentence on why.
 
 | | Option A | Option B |
 | --- | --- | --- |
@@ -39,6 +39,8 @@ Score the options on speed, cost, risk, and upside; pick one; say what would cha
 | Cost | | |
 | Risk | | |
 | Upside | | |
+
+Use one column per option, the status quo included whenever it is a real option.
 
 **What decides it:** the dominant criterion for this user, and why.
 

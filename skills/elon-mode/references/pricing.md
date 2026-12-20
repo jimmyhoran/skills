@@ -43,7 +43,7 @@ Answer whether the user is underpriced, design three pricing tiers, and pick the
 | Tier | Price | For | What's in it | Why upgrade |
 | --- | --- | --- | --- | --- |
 
-**The one test this month:** hypothesis, action, pass threshold on revenue per visitor or lead, deadline, decision rule. It starts this week.
+**The one test this month:** hypothesis, action, pass threshold on revenue per visitor or lead, deadline, decision rule, and the floor that stops it early at the two-week read. It starts this week.
 
 **Trade-offs:** ...
 

@@ -13,7 +13,7 @@ Find three revenue streams the business is ignoring, using only what it already 
 1. **Inventory the assets before brainstorming.** List what the business already has: customers and their trust, an email list or audience, traffic, data and know-how built up over time, content, templates and internal tools, idle capacity, partners and channels, and the moments when customers pay most attention, such as onboarding, renewal, or a busy season.
 2. **Match each asset to a revenue pattern:**
    - **Price and packaging:** annual prepay, a premium tier, add-ons, usage-based charges, or raising legacy prices.
-   - **Expansion:** more seats or locations, or a second product for the same buyer.
+   - **Expansion:** more seats, locations, or teams in accounts that already pay, or cross-selling a product the business already has.
    - **Services:** setup, migration, done-for-you work, training, or certification.
    - **Productizing what exists:** internal tools, templates, playbooks, or benchmarks.
    - **Partners:** referral fees, affiliate deals, integrations, or sponsorship of an audience the business already has.
